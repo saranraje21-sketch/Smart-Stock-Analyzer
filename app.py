@@ -33,12 +33,14 @@ def home():
             positive_news.append(positive)
             negative_news.append(negative)
 
-            if symbol.endswith(".NS"):
+            if symbol.upper().endswith(".NS"):
                 market_list.append("NSE")
             else:
                 market_list.append("NASDAQ")
 
-        except:
+        except Exception as e:
+            print(f"ERROR for {symbol}: {e}")
+
             company_names.append(symbol)
             current_prices.append(0)
             positive_news.append("No News")
@@ -70,7 +72,5 @@ def home():
         total_profit=round(total_profit, 2),
     )
 
-
 if __name__ == "__main__":
     app.run(debug=True)
-
