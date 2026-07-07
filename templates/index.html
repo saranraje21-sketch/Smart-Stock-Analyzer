@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Stock Market Analyzer</title>
+</head>
+<body>
+
+<h1> Smart Stock Market Analyzer</h1>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Market</th>
+        <th>Symbol</th>
+        <th>Quantity</th>
+        <th>Avg Price</th>
+        <th>Current Price</th>
+        <th>P/L</th>
+        <th>Positive News</th>
+        <th>Negative News</th>
+    </tr>
+
+    {% for row in data %}
+    <tr>
+        <td>{{ row["Market"] }}</td>
+        <td>{{ row["Symbol"] }}</td>
+        <td>{{ row["Quantity"] }}</td>
+        <td>{{ row["Avg Price"] }}</td>
+        <td>{{ row["Current Price"] }}</td>
+        <td>{{ row["P/L"] }}</td>
+        <td>{{ row["Positive News"] }}</td>
+        <td>{{ row["Negative News"] }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+</body>
+</html>
